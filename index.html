@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura de Operaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-shapes" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+  </div>
+
+  <main class="app shell-animate">
+    <header class="hero">
+      <p class="hero-tag">Aprender jugando</p>
+      <h1>Aventura de Operaciones</h1>
+      <p class="hero-text">
+        Practica suma, resta, multiplicacion, division y operaciones combinadas con retos divertidos.
+      </p>
+    </header>
+
+    <section class="controls card fade-up" aria-label="Configuracion de practica">
+      <h2>Elige tu mision matematica</h2>
+
+      <div class="tabs" role="tablist" aria-label="Tipos de operaciones">
+        <button class="tab is-active" data-mode="suma" role="tab" aria-selected="true">Suma</button>
+        <button class="tab" data-mode="resta" role="tab" aria-selected="false">Resta</button>
+        <button class="tab" data-mode="multiplicacion" role="tab" aria-selected="false">Multiplicacion</button>
+        <button class="tab" data-mode="division" role="tab" aria-selected="false">Division</button>
+        <button class="tab" data-mode="combinadas" role="tab" aria-selected="false">Combinadas</button>
+      </div>
+
+      <div class="game-modes" role="tablist" aria-label="Juegos de aprendizaje">
+        <button class="game-mode is-active" data-game="clasico" role="tab" aria-selected="true">Clasico</button>
+        <button class="game-mode" data-game="contrarreloj" role="tab" aria-selected="false">Contrarreloj</button>
+      </div>
+
+      <div class="grid-controls">
+        <label id="selectorBaseWrap">
+          <span id="selectorBaseLabel">Parametro</span>
+          <select id="selectorBase">
+            <option value="2">Tabla del 2</option>
+            <option value="3">Tabla del 3</option>
+            <option value="4">Tabla del 4</option>
+            <option value="5">Tabla del 5</option>
+            <option value="6">Tabla del 6</option>
+            <option value="7">Tabla del 7</option>
+            <option value="8">Tabla del 8</option>
+            <option value="9">Tabla del 9</option>
+            <option value="10">Tabla del 10</option>
+            <option value="mix">Mezcla</option>
+          </select>
+        </label>
+
+        <label>
+          Nivel
+          <select id="nivelSelect">
+            <option value="facil">Facil</option>
+            <option value="medio" selected>Medio</option>
+            <option value="reto">Reto</option>
+          </select>
+        </label>
+
+        <label>
+          Preguntas
+          <select id="cantidadSelect">
+            <option value="5">5</option>
+            <option value="8" selected>8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+          </select>
+        </label>
+      </div>
+      <button id="iniciarBtn" class="btn-primary">Comenzar mision</button>
+    </section>
+
+    <section class="board fade-up">
+      <article class="card progress-card">
+        <div class="stats-row">
+          <p><strong>Aciertos:</strong> <span id="aciertos">0</span></p>
+          <p><strong>Racha:</strong> <span id="racha">0</span></p>
+          <p><strong>Estrellas:</strong> <span id="estrellas">0</span></p>
+          <p><strong>Pregunta:</strong> <span id="paso">0/0</span></p>
+        </div>
+        <div class="progress-track" aria-label="Progreso">
+          <div id="barra" class="progress-fill"></div>
+        </div>
+      </article>
+
+      <article class="card challenge-card" id="zonaJuego" aria-live="polite">
+        <h2 id="preguntaTexto">Pulsa "Comenzar mision" para iniciar</h2>
+        <p id="gameBanner" class="game-banner">Juego activo: Clasico</p>
+        <p id="timerDisplay" class="timer-display" hidden>Tiempo: <span id="timerValue">60</span>s</p>
+        <div id="comboEsquema" class="combo-sheet" hidden></div>
+
+        <div class="answer-area">
+          <input
+            type="number"
+            id="respuestaInput"
+            placeholder="Escribe tu respuesta"
+            inputmode="numeric"
+            autocomplete="off"
+            disabled
+          >
+          <button id="comprobarBtn" class="btn-primary" disabled>Revisar</button>
+        </div>
+
+        <div class="help-row">
+          <button id="pistaBtn" class="btn-soft" disabled>Ver pista</button>
+          <button id="saltarBtn" class="btn-soft" disabled>Saltar</button>
+        </div>
+
+        <p id="mensaje" class="message">Vamos paso a paso. Tu puedes.</p>
+        <p id="pista" class="hint" hidden></p>
+      </article>
+
+      <article class="card tips-card fade-up">
+        <h3 id="tipsTitulo">Trucos rapidos de suma</h3>
+        <ul id="tipsLista">
+          <li><strong>+10:</strong> sube una decena completa.</li>
+          <li><strong>Dobles:</strong> 8 + 8, 9 + 9 ayudan a calcular cerca.</li>
+          <li><strong>Descomponer:</strong> 17 + 6 = 17 + 3 + 3.</li>
+          <li><strong>Objetivo:</strong> intenta llegar a 3 aciertos seguidos.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
